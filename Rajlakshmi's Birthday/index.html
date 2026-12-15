@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 23rd Birthday, Priyo (Rajlakshmi Saha)! — From Sakha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+  <!-- Ambient Background Particles & Confetti Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Ribbon -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- =========================================================
+       CINEMATIC 3-STAGE INTRO (INSPIRED BY CODEZENITH SHORT)
+       ========================================================= -->
+  <section class="intro-overlay" id="intro-overlay" aria-label="Birthday Intro Animation">
+    <button class="intro-skip-btn" id="intro-skip-btn" type="button">Skip Intro →</button>
+
+    <!-- Stage 1: Pull & Release Bow + Glowing Heart -->
+    <div class="intro-stage intro-stage--bow is-active" id="intro-stage-bow">
+      <div class="intro-ambient-petals" aria-hidden="true">
+        <span>🌸</span><span>✦</span><span>🌸</span><span>✦</span><span>🌸</span>
+      </div>
+
+      <div class="intro-bow-header">
+        <p class="intro-whisper">a little something, for you — Priyo</p>
+        <div class="intro-heart-target" id="intro-heart-target" aria-hidden="true">
+          <div class="intro-heart-glow"></div>
+          <div class="intro-heart-ring"></div>
+          <svg viewBox="0 0 120 110" class="intro-heart-svg">
+            <defs>
+              <radialGradient id="heartGrad" cx="38%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#ffb3d1" />
+                <stop offset="45%" stop-color="#e83179" />
+                <stop offset="100%" stop-color="#7c0736" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M60 100 C60 100 10 68 10 34 C10 16 24 4 40 4 C50 4 57 10 60 16 C63 10 70 4 80 4 C96 4 110 16 110 34 C110 68 60 100 60 100 Z"
+              fill="url(#heartGrad)"
+            />
+            <ellipse cx="37" cy="27" rx="12" ry="6" transform="rotate(-25 37 27)" fill="rgba(255,255,255,0.48)" />
+          </svg>
+          <span class="heart-spark hs-1">✦</span>
+          <span class="heart-spark hs-2">✦</span>
+          <span class="heart-spark hs-3">✦</span>
+        </div>
+      </div>
+
+      <!-- Full-stage Aim Guide SVG -->
+      <svg class="intro-aim-svg" id="intro-aim-svg" aria-hidden="true">
+        <line id="intro-aim-line" x1="0" y1="0" x2="0" y2="0" stroke="rgba(184, 42, 96, 0.32)" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
+      </svg>
+
+      <div class="intro-bow-arena" id="intro-bow-arena">
+        <div class="bow-tension-ring" id="bow-tension-ring" aria-hidden="true"></div>
+        <div class="bow-rig" id="bow-rig" role="button" tabindex="0" aria-label="Pull and release the bow to shoot the arrow at the heart">
+          <svg viewBox="0 0 180 180" class="bow-svg" id="bow-svg">
+            <defs>
+              <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8b553d" />
+                <stop offset="50%" stop-color="#5b3120" />
+                <stop offset="100%" stop-color="#3c1d12" />
+              </linearGradient>
+              <linearGradient id="goldTipGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe599" />
+                <stop offset="100%" stop-color="#d48817" />
+              </linearGradient>
+            </defs>
+            <!-- Bowstring -->
+            <path id="bow-string" d="M52 28 Q52 90 52 152" fill="none" stroke="#855243" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Wooden Bow Limbs -->
+            <path
+              id="bow-limbs"
+              d="M52 28 C108 38 130 64 132 90 C130 116 108 142 52 152"
+              fill="none"
+              stroke="url(#woodGrad)"
+              stroke-width="7.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M52 28 C108 38 130 64 132 90 C130 116 108 142 52 152"
+              fill="none"
+              stroke="rgba(255, 224, 178, 0.35)"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <!-- Golden Bow Tips (Nocks) -->
+            <circle cx="52" cy="28" r="4" fill="url(#goldTipGrad)" />
+            <circle cx="52" cy="152" r="4" fill="url(#goldTipGrad)" />
+            <!-- Leather & Gold Grip -->
+            <rect x="125" y="78" width="13" height="24" rx="5" fill="#3a1c13" stroke="#e6a832" stroke-width="1.5" />
+
+            <!-- Ornate Arrow Group (points right at 0deg; bow-rig rotates directly toward heart!) -->
+            <g id="bow-arrow-group">
+              <line x1="48" y1="90" x2="154" y2="90" stroke="#532b1c" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="56" y1="90" x2="148" y2="90" stroke="#e6a832" stroke-width="1" opacity="0.65" />
+              <!-- Rose & Gold Fletching -->
+              <path d="M52 90 L36 81 L44 90 L36 99 Z" fill="#e83179" />
+              <path d="M60 90 L48 84 L54 90 L48 96 Z" fill="#f5b945" />
+              <!-- Heart / Blossom Arrowhead -->
+              <path d="M168 90 L150 81 L155 90 L150 99 Z" fill="#e83179" stroke="#f5b945" stroke-width="1.2" />
+              <circle cx="157" cy="90" r="2.6" fill="#fff5d6" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Flying arrow overlay for launch trajectory -->
+        <div class="flying-arrow" id="flying-arrow" hidden aria-hidden="true">
+          <svg viewBox="0 0 136 32" width="124" height="30">
+            <line x1="14" y1="16" x2="112" y2="16" stroke="#532b1c" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M18 16 L2 7 L10 16 L2 25 Z" fill="#e83179" />
+            <path d="M26 16 L14 10 L20 16 L14 22 Z" fill="#f5b945" />
+            <path d="M128 16 L108 6 L114 16 L108 26 Z" fill="#e83179" stroke="#f5b945" stroke-width="1.3" />
+            <circle cx="116" cy="16" r="2.8" fill="#fff5d6" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="intro-bow-footer">
+        <p class="intro-pull-label" id="intro-pull-label">PULL BACK &amp; RELEASE <span class="intro-tap-sub">(or tap bow to shoot)</span></p>
+      </div>
+    </div>
+
+    <!-- Stage 2: Deep Crimson-Magenta Happy Birthday Reveal -->
+    <div class="intro-stage intro-stage--crimson" id="intro-stage-crimson">
+      <div class="crimson-bokeh" aria-hidden="true">
+        <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+      </div>
+      <div class="crimson-content">
+        <p class="crimson-kicker">make a wish, Priyo…</p>
+        <h2 class="crimson-title">
+          Happy<br />Birthday
+        </h2>
+        <svg viewBox="0 0 280 28" class="crimson-swash" aria-hidden="true">
+          <path class="swash-path" d="M12 18 Q138 4 268 15" fill="none" stroke="#f5b945" stroke-width="4.2" stroke-linecap="round" />
+          <path class="swash-path swash-path--2" d="M48 23 Q155 13 242 20" fill="none" stroke="rgba(245, 185, 69, 0.6)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div class="crimson-badge">18 · 12 · 2003 &nbsp;✦&nbsp; 18 · 12 · 2026</div>
+        <p class="crimson-sub">Rajlakshmi Saha turns 23 — with love from Sakha</p>
+      </div>
+    </div>
+
+    <!-- Stage 3: Blooming Heart Blossom Tree Finale -->
+    <div class="intro-stage intro-stage--tree" id="intro-stage-tree">
+      <div class="tree-stage-layout">
+        <div class="tree-copy">
+          <p class="tree-kicker">…make it count</p>
+          <h2 class="tree-title">Happy 23rd<br />Birthday, Priyo</h2>
+          <p class="tree-sub">here’s to a year that blooms</p>
+          <p class="tree-from">With warmth from your Sakha, <strong>Tarun Roy</strong></p>
+          <button class="btn btn--primary tree-enter-btn" id="intro-enter-btn" type="button">
+            <span>Enter Celebration Dashboard ✨</span>
+          </button>
+        </div>
+
+        <div class="tree-canvas-wrap">
+          <canvas id="blossom-tree-canvas" aria-label="Animated blooming heart-shaped cherry blossom tree"></canvas>
+          <span class="tree-tap-hint">Tap the tree to shower extra blossoms 🌸</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__row">
+        <a href="#cake-section" class="brand">
+          <span class="brand__spark" aria-hidden="true">✦</span>
+          <span class="brand__text">Priyo’s 23rd</span>
+        </a>
+
+        <div class="topbar__actions">
+          <button class="icon-btn" id="replay-intro-btn" type="button" title="Replay Bow & Blossom Intro">
+            <span class="icon-btn__emoji" aria-hidden="true">💘</span>
+            <span class="icon-btn__label" id="replay-label">Intro</span>
+          </button>
+          <button class="icon-btn" id="music-toggle" type="button" aria-pressed="true" title="Toggle Birthday Music Box">
+            <span class="icon-btn__emoji" id="music-icon" aria-hidden="true">🎵</span>
+            <span class="icon-btn__label" id="music-label">Chime On</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" title="Switch Daylight / Candlelight Mode">
+            <span class="icon-btn__emoji" id="theme-icon" aria-hidden="true">🕯️</span>
+            <span class="icon-btn__label" id="theme-label">Candlelight</span>
+          </button>
+          <button class="confetti-btn" id="hero-confetti-btn" type="button" aria-label="Celebrate with confetti">
+            <span>🎉</span><span class="confetti-btn__text"> Celebrate</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Dashboard sections">
+        <a href="#cake-section" class="nav-pill active" data-section="cake-section">Interactive Ritual</a>
+        <a href="#wishes-section" class="nav-pill" data-section="wishes-section">Heartfelt Notes</a>
+        <a href="#calendar-section" class="nav-pill" data-section="calendar-section">Calendar &amp; Age</a>
+        <a href="#memories-section" class="nav-pill" data-section="memories-section">Memories</a>
+        <a href="#hero" class="nav-pill" data-section="hero">Overview</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- SECTION 1: INTERACTIVE BIRTHDAY CAKE (FIRST ON ENTRY) -->
+    <section id="cake-section" class="section section--first">
+      <div class="container">
+        <div class="entry-banner reveal">
+          <span class="hero-card__badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>For <strong id="entry-nickname">Priyo</strong> · <span id="entry-recipient-name">Rajlakshmi Saha</span></span>
+          </span>
+          <a href="#calendar-section" class="entry-date-pill" id="entry-date-pill">
+            <span>🎂 18 Dec 2026</span>
+            <span class="dot-sep">•</span>
+            <span id="entry-age-badge">Turning 23</span>
+          </a>
+        </div>
+
+        <!-- Celebration Completion Meter -->
+        <div class="quest-bar reveal" id="quest-bar" aria-live="polite">
+          <div class="quest-bar__top">
+            <span class="quest-bar__title">✨ Priyo’s Celebration Progress (from Sakha, Tarun Roy)</span>
+            <span class="quest-bar__pct" id="quest-pct">0%</span>
+          </div>
+          <div class="quest-track">
+            <div class="quest-fill" id="quest-fill"></div>
+          </div>
+          <p class="quest-bar__hint" id="quest-hint">Blow out the candles, flip a wish note &amp; tap 18 Dec on the calendar!</p>
+        </div>
+
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Interactive Ritual</span>
+            <h1 class="section-title section-title--hero">Make a Wish &amp; Blow Out the Candles</h1>
+          </div>
+          <p class="section-desc">
+            Tap individual candle flames to blow them out one by one, or launch your birthday wish into the stars below.
+          </p>
+        </div>
+
+        <div class="cake-stage reveal">
+          <div class="cake-sky" id="cake-sky">
+            <div class="wish-sky-stars" id="wish-sky-stars" aria-live="polite"></div>
+
+            <!-- Interactive Cake Graphic -->
+            <div class="cake-wrapper">
+              <div class="candles-row" id="candles-row" role="group" aria-label="Birthday candles">
+                <button class="candle" type="button" data-candle="1" aria-label="Candle 1, lit">
+                  <span class="flame"><span class="flame__inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body candle-body--rose"></span>
+                </button>
+                <button class="candle" type="button" data-candle="2" aria-label="Candle 2, lit">
+                  <span class="flame"><span class="flame__inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body candle-body--gold"></span>
+                </button>
+                <button class="candle" type="button" data-candle="3" aria-label="Candle 3, lit">
+                  <span class="flame"><span class="flame__inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body candle-body--teal"></span>
+                </button>
+                <button class="candle" type="button" data-candle="4" aria-label="Candle 4, lit">
+                  <span class="flame"><span class="flame__inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body candle-body--gold"></span>
+                </button>
+                <button class="candle" type="button" data-candle="5" aria-label="Candle 5, lit">
+                  <span class="flame"><span class="flame__inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body candle-body--rose"></span>
+                </button>
+              </div>
+
+              <div class="cake-tier cake-tier--top">
+                <div class="icing-drips">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="sprinkles"></div>
+              </div>
+              <div class="cake-tier cake-tier--bottom">
+                <div class="icing-drips icing-drips--wide">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-ribbon">✦ Happy 23rd, Priyo ✦</div>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <div class="cake-panel">
+            <div class="cake-status" id="cake-status">
+              5 glowing candles ready for your birthday wish!
+            </div>
+
+            <div class="cake-controls">
+              <button class="btn btn--primary" id="blow-all-btn" type="button">
+                <span>💨 Blow Out All Candles</span>
+              </button>
+              <button class="btn btn--secondary" id="relight-btn" type="button">
+                <span>🔥 Relight Candles</span>
+              </button>
+            </div>
+
+            <form class="sky-wish-form" id="sky-wish-form">
+              <label for="sky-wish-input" class="sky-wish-label">Whisper a secret wish to launch into the sky:</label>
+              <div class="sky-wish-row">
+                <input
+                  id="sky-wish-input"
+                  type="text"
+                  maxlength="90"
+                  placeholder="e.g., Endless laughter, bold adventures & peaceful mornings..."
+                  required
+                />
+                <button class="btn btn--gold" type="submit">✨ Launch Wish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CLICKABLE & FILTERABLE WISH WALL (HEARTFELT NOTES) -->
+    <section id="wishes-section" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Heartfelt Notes</span>
+            <h2 class="section-title">The Birthday Wish Wall</h2>
+          </div>
+          <p class="section-desc">
+            Tap any wish card to flip it for a secret postscript, react with emojis, or pin your own birthday message below.
+          </p>
+        </div>
+
+        <div class="wish-toolbar reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Filter wishes by category">
+            <button class="filter-tab active" data-filter="all" type="button" role="tab" aria-selected="true">All Wishes</button>
+            <button class="filter-tab" data-filter="heartfelt" type="button" role="tab" aria-selected="false">Heartfelt</button>
+            <button class="filter-tab" data-filter="fun" type="button" role="tab" aria-selected="false">Playful</button>
+            <button class="filter-tab" data-filter="blessings" type="button" role="tab" aria-selected="false">Blessings</button>
+            <button class="filter-tab" data-filter="custom" type="button" role="tab" aria-selected="false">Newly Pinned</button>
+          </div>
+          <button class="btn btn--primary btn--sm" id="open-wish-composer-btn" type="button">
+            + Pin a New Wish
+          </button>
+        </div>
+
+        <!-- Inline Collapsible Composer -->
+        <form class="wish-composer reveal" id="wish-composer" hidden>
+          <div class="wish-composer__grid">
+            <div class="field">
+              <label for="wish-author">Your Name</label>
+              <input id="wish-author" type="text" maxlength="40" placeholder="e.g., Tarun" required />
+            </div>
+            <div class="field">
+              <label for="wish-category">Vibe</label>
+              <select id="wish-category">
+                <option value="heartfelt">💖 Heartfelt</option>
+                <option value="fun">🎉 Playful</option>
+                <option value="blessings">🌟 Blessings</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wish-color">Card Accent</label>
+              <select id="wish-color">
+                <option value="rose">Blush Rose</option>
+                <option value="gold">Marigold Gold</option>
+                <option value="teal">Seafoam Teal</option>
+                <option value="plum">Royal Plum</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="wish-message">Birthday Message for Rajlakshmi</label>
+            <textarea id="wish-message" rows="3" maxlength="260" placeholder="Write something warm, funny, or memorable..." required></textarea>
+          </div>
+          <div class="field">
+            <label for="wish-secret">Secret Flip-Side Note (optional)</label>
+            <input id="wish-secret" type="text" maxlength="120" placeholder="A bonus inside joke or P.S. shown when tapped!" />
+          </div>
+          <div class="wish-composer__actions">
+            <button class="btn btn--ghost" id="cancel-wish-btn" type="button">Cancel</button>
+            <button class="btn btn--primary" type="submit">Pin Wish to Wall 📌</button>
+          </div>
+        </form>
+
+        <!-- Dynamic Wish Cards Grid -->
+        <div class="wish-grid" id="wish-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BIRTHDAY CALENDAR, COUNTDOWN & AGE SPOTLIGHT -->
+    <section id="calendar-section" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Mark the Stars · December 2026</span>
+            <h2 class="section-title">Birthday Calendar &amp; Age Milestone</h2>
+          </div>
+          <p class="section-desc">
+            Tap any date on December 2026—especially <strong>18 December</strong>—to see a special note from your Sakha, Tarun Roy.
+          </p>
+        </div>
+
+        <div class="calendar-layout reveal">
+          <!-- Interactive December 2026 Calendar -->
+          <div class="calendar-card">
+            <div class="calendar-card__head">
+              <div>
+                <span class="calendar-month-kicker">Born 18 Dec 2003</span>
+                <h3 class="calendar-month-title">December 2026</h3>
+              </div>
+              <button class="btn btn--gold btn--sm" id="jump-bday-btn" type="button">
+                🎂 Tap 18 Dec
+              </button>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="December 2026 Calendar"></div>
+
+            <div class="calendar-legend">
+              <span><i class="legend-dot legend-dot--today"></i> Today</span>
+              <span><i class="legend-dot legend-dot--bday"></i> Priyo’s Birthday (18 Dec)</span>
+            </div>
+
+            <div class="calendar-note-box" id="calendar-note-box" aria-live="polite">
+              <strong>18 December 2026 · Priyo’s 23rd Birthday!</strong>
+              <p>Tap any date above to view its countdown note or tap 18 Dec for a birthday celebration burst.</p>
+            </div>
+          </div>
+
+          <!-- Age & Personal Milestone Panel -->
+          <div class="age-card">
+            <div class="age-seal">
+              <span class="age-seal__eyebrow">Milestone Age on 18/12/2026</span>
+              <div class="age-seal__number" id="age-turning-number">23</div>
+              <span class="age-seal__label">Years Young</span>
+            </div>
+
+            <div class="age-facts">
+              <div class="age-fact">
+                <span class="age-fact__label">Birthday Star</span>
+                <strong class="age-fact__val">Rajlakshmi Saha (“Priyo”)</strong>
+              </div>
+              <div class="age-fact">
+                <span class="age-fact__label">Curated By</span>
+                <strong class="age-fact__val">Tarun Roy (“Sakha”)</strong>
+              </div>
+              <div class="age-fact">
+                <span class="age-fact__label">Date of Birth</span>
+                <strong class="age-fact__val">18 / 12 / 2003</strong>
+              </div>
+              <div class="age-fact">
+                <span class="age-fact__label">Birthday Date</span>
+                <strong class="age-fact__val">18 / 12 / 2026</strong>
+              </div>
+              <div class="age-fact">
+                <span class="age-fact__label">Current Exact Age</span>
+                <strong class="age-fact__val" id="exact-age-text">22 yrs, 11 mos, 23 days</strong>
+              </div>
+              <div class="age-fact">
+                <span class="age-fact__label">Days of Sunshine (to 18 Dec 2026)</span>
+                <strong class="age-fact__val" id="days-lived-text">8,401 days</strong>
+              </div>
+            </div>
+
+            <div class="countdown-box" id="countdown-box">
+              <span class="countdown-box__title" id="countdown-title">Countdown to 18 Dec 2026</span>
+              <div class="countdown-grid" id="countdown-grid">
+                <div class="cd-unit"><strong id="cd-days">07</strong><span>Days</span></div>
+                <div class="cd-unit"><strong id="cd-hours">00</strong><span>Hrs</span></div>
+                <div class="cd-unit"><strong id="cd-mins">00</strong><span>Min</span></div>
+                <div class="cd-unit"><strong id="cd-secs">00</strong><span>Sec</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SCROLLABLE MEMORY LANE & TIMELINE -->
+    <section id="memories-section" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">Scrollable Showcase</span>
+            <h2 class="section-title">Memory Lane &amp; Bright Milestones</h2>
+          </div>
+          <div class="carousel-controls">
+            <button class="round-btn" id="mem-prev" type="button" aria-label="Scroll memories left">←</button>
+            <button class="round-btn" id="mem-next" type="button" aria-label="Scroll memories right">→</button>
+          </div>
+        </div>
+
+        <div class="memory-track" id="memory-track" tabindex="0" aria-label="Scrollable memory cards">
+          <article class="polaroid-card reveal" data-memory="0">
+            <div class="polaroid-photo polaroid-photo--sunrise">
+              <img class="polaroid-custom-img" alt="Custom memory photo" hidden />
+              <svg viewBox="0 0 260 180" class="polaroid-art" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffd59e" />
+                    <stop offset="100%" stop-color="#f28482" />
+                  </linearGradient>
+                </defs>
+                <rect width="260" height="180" rx="12" fill="url(#g1)" />
+                <circle cx="195" cy="52" r="28" fill="#fff5d6" opacity="0.9" />
+                <path d="M0 135 Q65 95 130 128 T260 115 L260 180 L0 180 Z" fill="#5e3a58" opacity="0.75" />
+                <path d="M0 150 Q90 120 175 148 T260 140 L260 180 L0 180 Z" fill="#2b192e" />
+              </svg>
+              <span class="polaroid-tag">Chapter 01</span>
+            </div>
+            <div class="polaroid-body">
+              <h3 class="polaroid-title">Your Gentle Warmth</h3>
+              <p class="polaroid-note">Your kindness isn’t loud, Priyo—it’s the quiet comfort that makes everyone around you feel heard, valued, and safe.</p>
+              <div class="polaroid-actions">
+                <button class="text-link open-memory-btn" type="button">Read Story ↗</button>
+                <div class="polaroid-photo-btns">
+                  <label class="text-link upload-photo-label">
+                    <span class="upload-label-text">📷 Add Photo</span>
+                    <input type="file" accept="image/*" class="memory-upload-input" hidden />
+                  </label>
+                  <button class="text-link text-link--muted remove-photo-btn" type="button" hidden title="Remove photo">✕</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="polaroid-card reveal" data-memory="1">
+            <div class="polaroid-photo polaroid-photo--coffee">
+              <img class="polaroid-custom-img" alt="Custom memory photo" hidden />
+              <svg viewBox="0 0 260 180" class="polaroid-art" aria-hidden="true">
+                <rect width="260" height="180" rx="12" fill="#f7e3cf" />
+                <circle cx="130" cy="96" r="44" fill="#d4817a" opacity="0.22" />
+                <rect x="85" y="72" width="76" height="58" rx="14" fill="#fffdf9" stroke="#2b192e" stroke-width="3" />
+                <path d="M161 84 Q182 84 182 100 Q182 116 161 116" fill="none" stroke="#2b192e" stroke-width="3" />
+                <path d="M106 54 Q112 40 106 30 M124 52 Q130 38 124 28 M142 54 Q148 40 142 30" fill="none" stroke="#d4817a" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <span class="polaroid-tag">Chapter 02</span>
+            </div>
+            <div class="polaroid-body">
+              <h3 class="polaroid-title">Chai, Laughter &amp; Honest Talks</h3>
+              <p class="polaroid-note">From deep late-evening talks to the silliest jokes, every shared conversation between Priyo and Sakha feels effortlessly timeless.</p>
+              <div class="polaroid-actions">
+                <button class="text-link open-memory-btn" type="button">Read Story ↗</button>
+                <div class="polaroid-photo-btns">
+                  <label class="text-link upload-photo-label">
+                    <span class="upload-label-text">📷 Add Photo</span>
+                    <input type="file" accept="image/*" class="memory-upload-input" hidden />
+                  </label>
+                  <button class="text-link text-link--muted remove-photo-btn" type="button" hidden title="Remove photo">✕</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="polaroid-card reveal" data-memory="2">
+            <div class="polaroid-photo polaroid-photo--starlight">
+              <img class="polaroid-custom-img" alt="Custom memory photo" hidden />
+              <svg viewBox="0 0 260 180" class="polaroid-art" aria-hidden="true">
+                <rect width="260" height="180" rx="12" fill="#231942" />
+                <circle cx="52" cy="40" r="3" fill="#ffe599" />
+                <circle cx="96" cy="28" r="2" fill="#fff" />
+                <circle cx="180" cy="46" r="3.5" fill="#ffe599" />
+                <circle cx="215" cy="80" r="2" fill="#fff" />
+                <path d="M130 42 L139 70 L168 70 L145 87 L154 115 L130 98 L106 115 L115 87 L92 70 L121 70 Z" fill="#e6a832" />
+                <path d="M24 148 Q130 112 236 148" fill="none" stroke="#d4817a" stroke-width="3" stroke-dasharray="6 6" />
+              </svg>
+              <span class="polaroid-tag">Chapter 03</span>
+            </div>
+            <div class="polaroid-body">
+              <h3 class="polaroid-title">Grace Through Every Season</h3>
+              <p class="polaroid-note">Since 18 December 2003, you’ve met life’s highs and quiet challenges with remarkable patience, dignity, and a big heart.</p>
+              <div class="polaroid-actions">
+                <button class="text-link open-memory-btn" type="button">Read Story ↗</button>
+                <div class="polaroid-photo-btns">
+                  <label class="text-link upload-photo-label">
+                    <span class="upload-label-text">📷 Add Photo</span>
+                    <input type="file" accept="image/*" class="memory-upload-input" hidden />
+                  </label>
+                  <button class="text-link text-link--muted remove-photo-btn" type="button" hidden title="Remove photo">✕</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="polaroid-card reveal" data-memory="3">
+            <div class="polaroid-photo polaroid-photo--bloom">
+              <img class="polaroid-custom-img" alt="Custom memory photo" hidden />
+              <svg viewBox="0 0 260 180" class="polaroid-art" aria-hidden="true">
+                <rect width="260" height="180" rx="12" fill="#d8f3dc" />
+                <circle cx="130" cy="86" r="34" fill="#ffcad4" />
+                <circle cx="102" cy="70" r="22" fill="#f4acb7" opacity="0.85" />
+                <circle cx="158" cy="70" r="22" fill="#f4acb7" opacity="0.85" />
+                <circle cx="106" cy="108" r="22" fill="#f4acb7" opacity="0.85" />
+                <circle cx="154" cy="108" r="22" fill="#f4acb7" opacity="0.85" />
+                <circle cx="130" cy="88" r="16" fill="#e6a832" />
+              </svg>
+              <span class="polaroid-tag">Chapter 04</span>
+            </div>
+            <div class="polaroid-body">
+              <h3 class="polaroid-title">A Year Made to Bloom</h3>
+              <p class="polaroid-note">Here’s to Year 23 bringing peaceful nights, brave new beginnings, sunlit travels, and everything your heart deserves.</p>
+              <div class="polaroid-actions">
+                <button class="text-link open-memory-btn" type="button">Read Story ↗</button>
+                <div class="polaroid-photo-btns">
+                  <label class="text-link upload-photo-label">
+                    <span class="upload-label-text">📷 Add Photo</span>
+                    <input type="file" accept="image/*" class="memory-upload-input" hidden />
+                  </label>
+                  <button class="text-link text-link--muted remove-photo-btn" type="button" hidden title="Remove photo">✕</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CELEBRATION OVERVIEW & STATS -->
+    <section id="hero" class="section hero-section">
+      <div class="container">
+        <div class="hero-card reveal">
+          <div class="hero-card__badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Priyo &amp; Sakha · Celebration Summary</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-content">
+              <p class="hero-eyebrow">Dearest Priyo, from your Sakha (Tarun Roy)</p>
+              <h2 class="hero-title">
+                Happy 23rd Birthday,<br />
+                <span class="hero-name" id="recipient-name" title="Tap to personalize name">Rajlakshmi Saha</span> ✨
+              </h2>
+              <p class="hero-subtitle">
+                Born <strong>18 December 2003</strong> · Celebrating <strong>18 December 2026</strong>. Everything you’ve lit, wished, and toasted is tracked live below.
+              </p>
+
+              <div class="hero-cta-row">
+                <button class="btn btn--primary" id="send-cheer-btn" type="button">
+                  <span>🥳 Send Cheer to Priyo</span>
+                </button>
+                <a class="btn btn--secondary" href="#calendar-section">
+                  <span>📅 View Calendar &amp; Age</span>
+                </a>
+                <a class="btn btn--ghost" href="#cake-section">
+                  <span>🎂 Back to Cake</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Animated Illustrated Crest -->
+            <div class="hero-visual" aria-hidden="true">
+              <div class="floating-crest">
+                <div class="crest-ring crest-ring--outer"></div>
+                <div class="crest-ring crest-ring--inner"></div>
+                <div class="crest-core">
+                  <span class="crest-monogram">23</span>
+                  <span class="crest-caption">Priyo · 18 Dec</span>
+                </div>
+                <span class="orbit-badge orbit-badge--1">🌸</span>
+                <span class="orbit-badge orbit-badge--2">✨</span>
+                <span class="orbit-badge orbit-badge--3">🥂</span>
+                <span class="orbit-badge orbit-badge--4">🎂</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Interactive KPI Stat Cards -->
+          <div class="kpi-grid" aria-label="Celebration metrics">
+            <a href="#calendar-section" class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Birthday Milestone</span>
+                <span class="kpi-card__icon">📅</span>
+              </div>
+              <div class="kpi-card__value" id="stat-age">Age 23</div>
+              <div class="kpi-card__hint">18 Dec 2003 → 18 Dec 2026 →</div>
+            </a>
+
+            <a href="#cake-section" class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Candles Lit</span>
+                <span class="kpi-card__icon">🕯️</span>
+              </div>
+              <div class="kpi-card__value" id="stat-candles">5 / 5</div>
+              <div class="kpi-card__hint">Tap candles to blow out →</div>
+            </a>
+
+            <a href="#wishes-section" class="kpi-card">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Wishes Pinned</span>
+                <span class="kpi-card__icon">💌</span>
+              </div>
+              <div class="kpi-card__value" id="stat-wishes">6</div>
+              <div class="kpi-card__hint">Tap to read or add yours →</div>
+            </a>
+
+            <button class="kpi-card kpi-card--button" id="stat-cheers-card" type="button">
+              <div class="kpi-card__top">
+                <span class="kpi-card__label">Birthday Cheers</span>
+                <span class="kpi-card__icon">🥂</span>
+              </div>
+              <div class="kpi-card__value" id="stat-cheers">23</div>
+              <div class="kpi-card__hint">Tap to toast Priyo! +1</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>Crafted with warmth by Tarun Roy (Sakha) for Rajlakshmi Saha (Priyo)</strong>
+        <p class="footer__sub">18 December 2003 → 18 December 2026 · Turning 23 ✨</p>
+      </div>
+      <div class="footer__actions">
+        <button class="btn btn--ghost btn--sm" id="reset-all-btn" type="button">Reset Saved Data</button>
+        <a href="#cake-section" class="btn btn--secondary btn--sm">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STORY / MEMORY MODAL -->
+  <div class="modal-backdrop" id="memory-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close dialog">✕</button>
+      <span class="section-kicker" id="modal-kicker">Memory Spotlight</span>
+      <h3 class="modal-title" id="modal-title">Title</h3>
+      <p class="modal-text" id="modal-text"></p>
+      <div class="modal-quote" id="modal-quote"></div>
+      <div class="modal-footer">
+        <button class="btn btn--primary btn--sm" id="modal-cheer-btn" type="button">🎉 Toast This Memory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="app.js?v=9"></script>
+</body>
+</html>
